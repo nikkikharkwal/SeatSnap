@@ -4,6 +4,15 @@
 
 A Java 21 reservation service for a 32-seat auditorium. SeatSnap explores one question: when multiple visitors try to hold the same seat, which request wins, and what happens to the others?
 
+## Live demo
+
+[Try SeatSnap](https://seatsnap.onrender.com/). Click **Run contention test** to see what happens when 50 concurrent requests try to hold the same seat.
+
+| Hold attempts | Successful holds | Conflicts | Holds stored in PostgreSQL |
+|---:|---:|---:|---:|
+| 50 | 1 | 49 | 1 |
+
+This result was observed on the deployed app. The test uses an isolated seat, so visitors can repeat it without affecting the public seating plan.
 ## Run on a Mac
 
 Install and start Docker Desktop. Open Terminal, enter the extracted project directory containing `compose.yaml`, and run:
