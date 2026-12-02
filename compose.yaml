@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: seatsnap
+      POSTGRES_USER: seatsnap
+      POSTGRES_PASSWORD: localdemo
+    volumes:
+      - seats:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U seatsnap"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/seatsnap
+    ports:
+      - "127.0.0.1:8080:8080"
+volumes:
+  seats:

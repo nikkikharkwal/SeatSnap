@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SeatSnap | Live seat reservations</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body>
+<header><strong>SeatSnap</strong><span>Live seat reservations</span></header>
+<main><p class="label">AUDITORIUM 01</p><h1>Evening at the Forum</h1><p class="intro">Pick a seat for the engineering showcase. Hold it for five minutes, then confirm your booking. Want to see who gets the last seat? Try the concurrency lab below.</p>
+<div class="layout"><section><h2>Seating plan</h2><div class="stage">Stage</div><div id="map" aria-label="Seat map"></div><div class="legend">○ Available &nbsp; ◐ Held &nbsp; ● Booked</div></section>
+<section><p class="label">RESERVATION</p><h2 id="selection">Choose a seat</h2><p id="detail">Select any available seat on the plan.</p><button id="reserve" disabled>Hold seat</button><p id="notice" role="status"></p></section></div>
+<section class="lab"><div><p class="label">CONCURRENCY LAB</p><h2>Fifty requests. One seat.</h2><p>Start 50 competing hold attempts on an isolated seat and inspect the database result.</p></div><button id="race">Run contention test</button><output id="result" aria-live="polite"></output></section></main></body></html>
